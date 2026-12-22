@@ -225,7 +225,7 @@ palco.aviso = f => { const e = $('fase'), prova = S?.modo === 'sim' && !S.fim; e
 
 function tela(n) { for (const i of ['inicio', 'jogo', 'fim']) $(i).hidden = i !== n; scrollTo(0, 0); if (n !== 'inicio') capa.c = null; if (n !== 'jogo') palco.c = null; }
 function inicio(soTela) {
-  clearInterval(tick); S = null; guarda(); tela('inicio'); capa.medir(); capaOn(); progresso(); if (soTela !== true && sujo) sinc();
+  const y = scrollY; clearInterval(tick); S = null; guarda(); tela('inicio'); capa.medir(); capaOn(); progresso(); if (soTela === true) scrollTo(0, y); else if (sujo) sinc();
   const e = erros().length; $('nErros').textContent = e ? e + (e > 1 ? ' para rever' : ' para rever') : 'nenhum ainda'; $('bErros').disabled = !e; $('bErros').style.opacity = e ? 1 : .55;
   $('nPlacas').textContent = idsP.filter(i => reg(i)[2]).length + ' de ' + idsP.length;
   $('mods').innerHTML = [1, 2, 3, 4].map(m => { const l = idsC(m), n = l.filter(i => reg(i)[2]).length; return `<button data-m="${m}">${MODULOS[m]}<span>${n} de ${l.length}</span><div class="barra"><i style="width:${n / l.length * 100}%"></i></div></button>`; }).join('');
