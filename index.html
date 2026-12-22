@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino da prova do Detran</title>
+<meta name="claude:search" content="Treino interativo para a prova teórica da CNH no Brasil. A pessoa vê uma situação de trânsito animada, escolhe entre quatro alternativas e a cena continua mostrando o certo, com explicação e artigo do CTB. Tem casos por módulo, treino de placas, simulado de 30 questões com tempo e revisão de erros. Visual de placa amarela e asfalto. Também: simulado Detran, quiz de legislação de trânsito, placas de trânsito.">
+<meta name="description" content="Treino para a prova teórica da CNH com situações de trânsito animadas, placas e simulado de 30 questões.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='17' y='17' width='66' height='66' rx='8' transform='rotate(45 50 50)' fill='%23ffcb05' stroke='%2317181a' stroke-width='6'/%3E%3Cpath d='M45 26h10l-2 32h-6zM45 65h10v10H45z' fill='%2317181a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1d20);--ink:light-dark(#17181a,#f3f3ef);--sua:light-dark(#5a5d62,#b4b8bd);--lin:light-dark(#d9dade,#3a3e44);--cx:light-dark(#f3f3f1,#26292d);--am:#ffcb05;--pr:#17181a;--ok:light-dark(#00713d,#4cd98a);--okf:light-dark(#e2f3e9,#143525);--ru:light-dark(#c8102e,#ff7d84);--ruf:light-dark(#fce6e8,#421a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Overpass,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,button,b{font-weight:800}
+button{font:800 17px/1.25 Overpass,Arial,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid #1768c4;outline-offset:2px}
+.caixa{max-width:760px;margin:0 auto;padding-inline:16px}
+canvas{display:block;width:100%;aspect-ratio:5/3;background:#50545b}
+[hidden]{display:none!important}
+.pri{background:var(--pr);color:#fff;border-radius:8px;padding:12px 20px;text-align:center}
+:root[data-theme=dark] .fim .pri,:root[data-theme=dark] #pe .pri{background:var(--am);color:#17181a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fim .pri,:root:not([data-theme=light]) #pe .pri{background:var(--am);color:#17181a}}
+.sec{font-weight:800;border:2px solid var(--ink);border-radius:8px;padding:10px 18px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="inicio">
+<style>
+.topo{background:var(--am);color:#17181a;padding:22px 0 0}
+.topo h1{font-size:clamp(34px,9vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+.topo p{margin:8px 0 16px;max-width:46ch}
+.topo canvas{border-radius:14px 14px 0 0;border:5px solid #17181a;border-bottom:0}
+.acoes{background:#17181a;color:#fff;padding:16px 0 20px}
+.acoes .caixa{display:grid;gap:10px}
+.acoes button{border-radius:8px;padding:12px 16px}
+#bCasos{background:var(--am);color:#17181a;font-size:20px;text-align:center;min-height:56px}
+.dois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dois button{background:#33363b;color:#fff;text-align:center;padding:10px 6px;font-size:16px}
+.dois small{display:block;font-weight:400;font-size:13.5px;color:#d4d6d9}
+.mods{padding-block:26px 8px}
+.mods h2{font-size:24px;line-height:1.1;margin-bottom:6px}
+.mods button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:14px 0;border-bottom:1px solid var(--lin)}
+.mods button span{font-weight:400;color:var(--sua);white-space:nowrap}
+.barra{grid-column:1/-1;height:8px;border-radius:4px;background:var(--cx);overflow:hidden}.barra i{display:block;height:100%;background:#00a05a}
+.levar{padding-block:24px 4px}
+.levar h2{font-size:24px;line-height:1.1;margin-bottom:6px}
+.levar .bot{display:grid;gap:10px;margin-top:14px}
+.levar a.pri{display:grid;place-items:center;min-height:52px;font-weight:800;text-decoration:none;background:var(--am);color:#17181a}
+#topoConta{background:none!important;color:#fff;text-align:center;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px;padding:0;overflow-wrap:anywhere}
+#lvForm{margin-top:14px}#lvForm label{font-weight:800}
+#lvForm div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:4px 0 8px}
+#lvForm input{font:17px Overpass,Arial,sans-serif;min-height:52px;padding:10px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+#lvForm .pri{background:var(--am);color:#17181a}
+#lvForm small{display:block;font-size:14px;line-height:1.4;color:var(--sua)}
+#lvSair{margin-top:12px}
+#lvMsg{margin-top:10px;font-weight:600;color:var(--ok)}#lvMsg.no{color:var(--ru)}
+#lvCampo{width:100%;margin-top:10px;font:16px Overpass,Arial,sans-serif;padding:12px;border:2px solid var(--lin);border-radius:8px;background:var(--bg);color:var(--ink)}
+.levar details{margin-top:14px;border-block:1px solid var(--lin)}
+.levar summary{font-weight:800;min-height:48px;padding:12px 0;cursor:pointer}
+.levar h3{font-size:16px;margin:10px 0 2px}
+.levar ul{list-style:none;margin:0 0 12px;padding:0}
+.levar li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:5px 0;font-size:16px}
+.levar li b{color:var(--ok)}.levar li b.no{color:var(--ru)}
+.prova{padding-block:22px 40px;font-size:16px}
+.prova h2{font-size:24px;line-height:1.1;margin-bottom:8px}
+.prova dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.prova dt{font-size:14px;color:var(--sua)}.prova dd{margin:0;font:900 34px/1 Overpass,Arial,sans-serif}
+.prova p+p{margin-top:10px}.prova a{color:inherit}
+</style>
+<header class="topo"><div class="caixa">
+<h1>Treino da prova do Detran</h1>
+<p>A cena roda, para na hora da decisão e você escolhe. Depois ela mostra o certo e o porquê.</p>
+<canvas id="capa" role="img" aria-label="Cena animada: carros param para uma pedestre atravessar na faixa"></canvas>
+</div></header>
+<section class="acoes"><div class="caixa">
+<button id="bCasos">Treinar 10 casos</button>
+<div class="dois"><button id="bPlacas">Placas<small id="nPlacas"></small></button><button id="bSim">Simulado<small>30 questões</small></button><button id="bErros">Meus erros<small id="nErros"></small></button></div>
+<button id="topoConta" hidden></button>
+</div></section>
+<section class="mods caixa"><h2>Casos por módulo</h2><div id="mods"></div></section>
+<section class="levar caixa"><h2>Seu progresso</h2><p id="lvTxt"></p>
+<form id="lvForm" hidden novalidate><label for="lvEmail">Seu e-mail</label><div><input id="lvEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com"><button class="pri" id="lvEntrar">Entrar</button></div><small>Sem senha. O site guarda só um código gerado do e-mail e as suas respostas. Quem souber o seu e-mail consegue abrir este progresso.</small></form>
+<button class="sec" id="lvSair" hidden>Sair desta conta</button>
+<div class="bot"><a class="pri" id="lvIr" href="https://saviosant0s.github.io/treino-detran/">Continuar no site com meu progresso</a><button class="sec" id="lvCopia">Copiar link do meu progresso</button></div>
+<p id="lvMsg" role="status" hidden></p><input id="lvCampo" readonly hidden aria-label="Link do seu progresso">
+<details id="lvLista"><summary></summary><div></div></details></section>
+<section class="prova caixa"><h2>Como é a prova</h2>
+<dl><div><dd>30</dd><dt>questões, 4 alternativas</dt></div><div><dd>20</dd><dt>acertos para passar</dt></div><div><dd>60</dd><dt>minutos de prova</dt></div></dl>
+<p>Os casos daqui foram escritos para este treino, seguindo os temas do <a href="https://sp.sindautoescola.org.br/assets/files/detran/28108973169455ea3a391d.pdf">Banco Nacional de Questões da Senatran</a>, de onde sai a prova, e o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm">Código de Trânsito Brasileiro</a>. Formato da prova: <a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf">Resolução Contran 1.020/2025</a>.</p>
+<p>Imagens das placas: Wikimedia Commons (DNIT e Denatran, domínio público; Amateria1121, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br">CC BY-SA 3.0</a>). Algumas foram redesenhadas aqui.</p>
+<p>Material de estudo independente. Não é um site oficial do Detran nem da Senatran.</p>
+</section>
+</main>
+
+<main id="jogo" hidden>
+<style>
+#jogo{padding-bottom:104px}
+.fixo{position:sticky;top:0;z-index:2;background:var(--bg)}
+.linha{display:flex;align-items:center;gap:12px;background:var(--am);color:#17181a;padding:2px 16px}
+.linha button{padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.linha div{flex:1;height:8px;border-radius:4px;background:rgba(23,24,26,.2);overflow:hidden}.linha i{display:block;height:100%;background:#17181a}
+.linha b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+.palco{position:relative;width:min(100%,760px,76.6vh);margin:0 auto}
+#fase{position:absolute;top:8px;left:8px;background:var(--am);color:#17181a;font-weight:800;font-size:14px;line-height:1;padding:7px 10px 5px;border-radius:6px}
+#q{padding-top:16px}
+#tema{color:var(--sua);font-size:15px;margin-bottom:2px}
+#perg{font-size:20px;line-height:1.32;font-weight:600;text-wrap:pretty}
+#resp{border-radius:10px;padding:14px 16px;margin-top:14px}
+#resp h3{font-size:21px;line-height:1.1;margin-bottom:6px}
+#resp small{display:block;margin-top:8px;font-size:14px;color:var(--sua)}
+#resp.ok{background:var(--okf)}#resp.ok h3{color:var(--ok)}#resp.no{background:var(--ruf)}#resp.no h3{color:var(--ru)}
+#ops{display:grid;gap:10px;margin-top:16px}
+#ops button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--lin);border-radius:10px;padding:10px 14px 10px 10px;font-weight:600;min-height:56px;background:var(--bg)}
+#ops button b{display:grid;place-items:center;height:32px;border-radius:6px;background:var(--cx);line-height:1;padding-top:3px}
+#ops .sel{border-color:var(--ink)}#ops .sel b{background:var(--ink);color:var(--bg)}
+#ops .certa{border-color:var(--ok);background:var(--okf)}#ops .certa b{background:var(--ok);color:var(--bg)}
+#ops .errada{border-color:var(--ru);background:var(--ruf)}#ops .errada b{background:var(--ru);color:var(--bg)}
+#ops button:disabled{cursor:default;color:inherit}#ops button:disabled:not(.certa):not(.errada){opacity:.55}
+@media(hover:hover){#ops button:not(:disabled):hover{border-color:var(--ink)}}
+#pe{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--lin);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:3}
+#pe .caixa{display:flex;gap:10px}#pe .pri{flex:1}
+</style>
+<div class="fixo"><div class="linha"><button id="sair">Sair</button><div><i id="prog"></i></div><b id="cont"></b></div>
+<div class="palco"><canvas id="cena" role="img" aria-label="Cena da questão"></canvas><span id="fase" aria-hidden="true"></span></div></div>
+<section id="q" class="caixa"><p id="tema"></p><h2 id="perg" tabindex="-1"></h2><div id="resp" hidden aria-live="polite"><h3></h3><p></p><small></small></div><div id="ops"></div></section>
+<footer id="pe" hidden><div class="caixa"><button class="sec" id="rever">Ver a cena</button><button class="pri" id="prox">Próxima</button></div></footer>
+</main>
+
+<main id="fim" class="fim" hidden>
+<style>
+.fim .topo{padding-bottom:22px}
+.nota{font:900 clamp(64px,20vw,110px)/.9 Overpass,Arial,sans-serif;margin:6px 0 4px}
+#porMod{margin:20px 0}#porMod>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
+.fim .bots{display:grid;gap:10px;margin:18px 0 26px}
+#rev>h2{font-size:24px;line-height:1.1;margin-bottom:4px}
+#rev article{padding:16px 0;border-top:1px solid var(--lin);display:grid;gap:6px}
+#rev article p:first-child{font-weight:600}#rev .r{color:var(--ru)}#rev .g{color:var(--ok);font-weight:600}#rev small{color:var(--sua);font-size:14px}
+#rev img{height:72px;justify-self:start}
+</style>
+<header class="topo"><div class="caixa"><h1 id="fTit"></h1><div class="nota" id="fNota"></div><p id="fTxt" style="margin-bottom:0"></p></div></header>
+<div class="caixa"><div id="porMod"></div><div class="bots"><button class="pri" id="deNovo">Treinar mais</button><button class="sec" id="voltar">Voltar ao início</button></div><section id="rev"></section></div>
+</main>
+
+<script src="placas.js"></script>
+<script src="cenas.js"></script>
+<script src="casos.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), CH = 'treino-detran-v1';
+let D = { r: {} }; try { D = { r: {}, ...JSON.parse(localStorage.getItem(CH) || '{}') }; } catch {}
+const SITE = 'https://saviosant0s.github.io/treino-detran/', noSite = location.hostname.endsWith('github.io');
+const salvar = () => { try { localStorage.setItem(CH, JSON.stringify(D)); } catch {} };
+const mistura = a => { a = [...a]; for (let i = a.length; i--;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const caso = id => CASOS.find(c => c.id === id), pl = cod => PLACAS.find(p => p.cod === cod);
+const reg = id => D.r[id] || [0, 0, 0, 0]; // acertos, erros, última certa?, quando
+
+// Questão pronta: {id, m, tema, q, ops[4], certa, k, l, cena}
+function montar(id) {
+  if (id.startsWith('p:')) {
+    const p = pl(id.slice(2)), irmas = mistura(PLACAS.filter(x => x.tipo === p.tipo && x.cod !== p.cod)).slice(0, 3);
+    const ops = mistura([p, ...irmas]);
+    return { id, m: 1, tema: p.tipo === 'R' ? 'Placa de regulamentação' : 'Placa de advertência', q: 'Você vem dirigindo e vê esta placa. O que ela indica?', ops: ops.map(o => o.nome), certa: ops.indexOf(p), k: p.faca, l: 'Placa ' + p.cod + (p.tipo === 'R' ? '. Regulamentação: é ordem, desobedecer dá multa.' : '. Advertência: avisa de um perigo à frente.') };
+  }
+  const c = caso(id), ops = mistura([c.c, ...c.x]);
+  return { id, m: c.m, tema: MODULOS[c.m] + ' · ' + c.t, q: c.q, ops, certa: ops.indexOf(c.c), k: c.k, l: c.l };
+}
+const cenaDe = id => id.startsWith('p:') ? { m: 'frente', o: { vel: [[0, 60], [2, 50], [4, 30], [7, 30]], cidade: 0 }, P: [[id.slice(2), 176, 180, .95]], T: [2.4, 4.6] } : caso(id).s;
+// Primeiro o que nunca viu, depois o que errou, depois o mais antigo
+const ordem = ids => mistura(ids).sort((a, b) => { const p = i => { const r = reg(i); return r[0] + r[1] === 0 ? 0 : r[2] ? 2 : 1; }; return p(a) - p(b) || reg(a)[3] - reg(b)[3]; });
+const idsC = m => CASOS.filter(c => !m || c.m === m).map(c => c.id), idsP = PLACAS.map(p => 'p:' + p.cod);
+const erros = () => [...idsC(), ...idsP].filter(i => { const r = reg(i); return r[1] && !r[2]; });
+
+let S = null, tick;
+// Questão em andamento: volta de onde parou se a aba fechar
+const guarda = () => { try { S && !S.fim ? localStorage.setItem(CH + '-aberto', JSON.stringify(S)) : localStorage.removeItem(CH + '-aberto'); } catch {} };
+const aberto = () => { try { const s = JSON.parse(localStorage.getItem(CH + '-aberto')); return s?.qs?.every(q => q.id.startsWith('p:') ? pl(q.id.slice(2)) : caso(q.id)) && (s.modo !== 'sim' || s.ate > Date.now()) ? s : null; } catch { return null; } };
+
+// Progresso em link: "id.acertos.erros.certa.quando" separados por ~, depois de #p=
+const linkP = () => { const t = Object.entries(D.r).map(([id, v]) => [id, v[0], v[1], v[2], Math.round(v[3] / 1000).toString(36)].join('.')).join('~'); return SITE + (t ? '#p=' + t : ''); };
+function traz(txt) { // junta com o que já existe aqui: em cada questão fica o registro mais recente
+  const ids = new Set([...idsC(), ...idsP]); let lidas = 0;
+  for (const p of txt.split('~')) { const m = /^([\w:-]+)\.(\d{1,5})\.(\d{1,5})\.([01])\.([0-9a-z]{1,8})$/.exec(p); if (!m || !ids.has(m[1])) continue; lidas++; const q = parseInt(m[5], 36) * 1000; if (q > reg(m[1])[3]) D.r[m[1]] = [+m[2], +m[3], +m[4], q]; }
+  if (lidas) salvar(); return lidas;
+}
+
+// Conta por e-mail, sem senha (só no site do GitHub Pages). O servidor recebe o SHA-256 do e-mail e as respostas.
+const API = 'https://treino-detran-api.vercel.app/api/progresso', CE = CH + '-email';
+let email = ''; try { email = noSite && localStorage.getItem(CE) || ''; } catch {}
+let sujo = false, espera, naFila = Promise.resolve();
+const chave = async e => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('treino-detran:' + e)))].map(b => b.toString(16).padStart(2, '0')).join('');
+async function enviar(e, manter) { // manda o que tem aqui, recebe tudo junto; devolve a resposta ou null se falhar
+  try {
+    const x = await fetch(API, { method: 'POST', body: JSON.stringify({ k: await chave(e), r: D.r }), keepalive: !!manter, signal: manter ? undefined : AbortSignal.timeout(15000) }); if (!x.ok) return null;
+    const d = await x.json(), ids = new Set([...idsC(), ...idsP]); let vieram = 0;
+    for (const [id, v] of Object.entries(d.r)) if (ids.has(id) && v[3] > reg(id)[3]) { D.r[id] = v; vieram++; }
+    if (vieram) salvar(); return { ...d, vieram, total: Object.keys(d.r).length };
+  } catch { return null; }
+}
+const sinc = manter => naFila = naFila.then(async () => { if (!email) return; sujo = false; clearTimeout(espera); const d = await enviar(email, manter); if (!d) sujo = true; if (!$('inicio').hidden) d?.vieram ? inicio(true) : conta(d ? 'ok' : 'falha'); return d; });
+const mudou = () => { if (!email) return; sujo = true; clearTimeout(espera); espera = setTimeout(sinc, 15000); };
+function conta(st) {
+  $('topoConta').hidden = !noSite; $('lvForm').hidden = !noSite || !!email; $('lvSair').hidden = !email; if (!noSite) return;
+  $('topoConta').textContent = email ? (st === 'falha' ? 'Sem conexão: salvo só neste aparelho' : 'Salvo em ' + email) : 'Entrar com e-mail para usar em outros aparelhos';
+  $('lvTxt').textContent = email ? (st === 'falha' ? `Entrou como ${email}, mas não consegui falar com o servidor agora. Está salvo neste aparelho e vai ser enviado depois.` : `Entrou como ${email}. No outro aparelho, entre com o mesmo e-mail.`) : 'Entre com seu e-mail e o progresso aparece igual no celular e no computador. Sem entrar, ele fica só neste navegador.';
+}
+const recado = (t, ruim) => { const e = $('lvMsg'); e.textContent = t; e.className = ruim ? 'no' : ''; e.hidden = !t; };
+function chegou() { // abriu um link com progresso
+  if (!location.hash.startsWith('#p=')) return; let n = 0; try { n = traz(decodeURIComponent(location.hash.slice(3))); } catch {}
+  history.replaceState(null, '', location.pathname + location.search); inicio();
+  recado(n ? `Progresso recebido: ${n} ${n > 1 ? 'questões' : 'questão'}.` : 'Não consegui ler o progresso desse link. Copie de novo no outro aparelho.', !n); $('lvTxt').parentElement.scrollIntoView(); if (email) sinc();
+}
+function progresso() {
+  const feitas = [...idsC(), ...idsP].filter(i => reg(i)[0] + reg(i)[1]), n = feitas.length; $('lvIr').hidden = noSite; $('lvIr').href = linkP(); $('lvCopia').hidden = !n || noSite; $('lvLista').hidden = !n; $('lvCampo').hidden = true; recado('');
+  if (!noSite) $('lvTxt').textContent = 'Este treino agora tem um site, com login por e-mail para usar no celular e no computador. O botão abre ele já com o que você fez aqui.'; conta(sujo ? 'falha' : 'ok');
+  $('lvLista').children[0].textContent = `Ver o que já estudei (${n} de ${idsC().length + idsP.length})`;
+  const li = (t, i) => `<li>${t}<b class="${reg(i)[2] ? '' : 'no'}">${reg(i)[2] ? 'acertou' : 'errou'}</b></li>`, bl = (t, l) => l.length ? `<h3>${t}</h3><ul>${l.join('')}</ul>` : '';
+  $('lvLista').children[1].innerHTML = [1, 2, 3, 4].map(m => bl(MODULOS[m], CASOS.filter(c => c.m === m && feitas.includes(c.id)).map(c => li(c.t, c.id)))).join('') + bl('Treino de placas', PLACAS.filter(p => feitas.includes('p:' + p.cod)).map(p => li(p.nome, 'p:' + p.cod)));
+}
+const palco = new Palco($('cena')), capa = new Palco($('capa')); capa.volta = true;
+const capaOn = () => { capa.abrir(caso('pedestre-faixa').s, true); capa.fase = capa.lento ? 'fim' : 'antes'; };
+palco.aviso = f => { const e = $('fase'), prova = S?.modo === 'sim' && !S.fim; e.hidden = ['papel', 'pontos'].includes(palco.c?.m) || !(f === 'decide' || f === 'depois' && !prova); e.textContent = f === 'decide' ? 'Decida' : 'O certo é assim'; };
+
+function tela(n) { for (const i of ['inicio', 'jogo', 'fim']) $(i).hidden = i !== n; scrollTo(0, 0); if (n !== 'inicio') capa.c = null; if (n !== 'jogo') palco.c = null; }
+function inicio(soTela) {
+  clearInterval(tick); S = null; guarda(); tela('inicio'); capa.medir(); capaOn(); progresso(); if (soTela !== true && sujo) sinc();
+  const e = erros().length; $('nErros').textContent = e ? e + (e > 1 ? ' para rever' : ' para rever') : 'nenhum ainda'; $('bErros').disabled = !e; $('bErros').style.opacity = e ? 1 : .55;
+  $('nPlacas').textContent = idsP.filter(i => reg(i)[2]).length + ' de ' + idsP.length;
+  $('mods').innerHTML = [1, 2, 3, 4].map(m => { const l = idsC(m), n = l.filter(i => reg(i)[2]).length; return `<button data-m="${m}">${MODULOS[m]}<span>${n} de ${l.length}</span><div class="barra"><i style="width:${n / l.length * 100}%"></i></div></button>`; }).join('');
+}
+function comecar(modo, ids, extra = {}) { S = { modo, qs: ids.map(montar), i: 0, esc: [], ...extra }; if (modo === 'sim') S.ate = Date.now() + 3600e3; tela('jogo'); palco.medir(); relogio(); mostrar(); }
+function relogio() {
+  clearInterval(tick); if (S?.modo !== 'sim') return;
+  const f = () => { const s = Math.max(0, Math.round((S.ate - Date.now()) / 1000)); $('cont').textContent = `${S.i + 1}/${S.qs.length} · ${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (!s) acabar(); };
+  f(); tick = setInterval(f, 1000);
+}
+function mostrar() {
+  const q = S.qs[S.i], feita = S.modo !== 'sim' && S.esc[S.i] != null;
+  $('prog').style.width = (S.i / S.qs.length * 100) + '%'; if (S.modo !== 'sim') $('cont').textContent = `${S.i + 1} de ${S.qs.length}`;
+  $('tema').textContent = q.tema; $('perg').textContent = q.q; $('resp').hidden = true;
+  $('ops').innerHTML = q.ops.map((o, i) => `<button data-i="${i}"><b>${'ABCD'[i]}</b><span></span></button>`).join(''); $('ops').querySelectorAll('span').forEach((e, i) => e.textContent = q.ops[i]);
+  $('pe').hidden = S.modo !== 'sim'; $('rever').textContent = 'Ver a cena'; $('prox').textContent = S.i + 1 < S.qs.length ? 'Próxima' : S.modo === 'sim' ? 'Entregar' : 'Ver resultado'; $('prox').disabled = S.modo === 'sim' && S.esc[S.i] == null; $('prox').style.opacity = $('prox').disabled ? .45 : 1;
+  $('cena').setAttribute('aria-label', 'Cena: ' + q.q); palco.abrir(cenaDe(q.id)); scrollTo(0, 0); guarda();
+  if (S.esc[S.i] != null) S.modo === 'sim' ? marcar(S.esc[S.i]) : corrigir(false);
+}
+const marcar = i => $('ops').querySelectorAll('button').forEach((b, j) => b.classList.toggle('sel', j === i));
+function anota(q, ok) { const r = reg(q.id); D.r[q.id] = [r[0] + (ok ? 1 : 0), r[1] + (ok ? 0 : 1), ok ? 1 : 0, Date.now()]; mudou(); }
+function corrigir(nova) {
+  const q = S.qs[S.i], i = S.esc[S.i], ok = i === q.certa, r = $('resp');
+  if (nova) { anota(q, ok); salvar(); }
+  $('ops').querySelectorAll('button').forEach((b, j) => { b.disabled = true; if (j === q.certa) b.className = 'certa'; else if (j === i) b.className = 'errada'; });
+  r.className = ok ? 'ok' : 'no'; r.children[0].textContent = ok ? 'Acertou' : 'O certo é a ' + 'ABCD'[q.certa]; r.children[1].textContent = q.k; r.children[2].textContent = q.l; r.hidden = false;
+  $('rever').textContent = 'Ver de novo'; $('pe').hidden = false; $('prox').disabled = false; $('prox').style.opacity = 1; palco.resolver(); scrollTo(0, 0);
+}
+function acabar() {
+  clearInterval(tick); S.fim = true; const n = S.qs.length, ac = S.qs.filter((q, i) => S.esc[i] === q.certa).length;
+  if (S.modo === 'sim' && !S.anot) { S.qs.forEach((q, i) => S.esc[i] != null && anota(q, S.esc[i] === q.certa)); S.anot = true; salvar(); } guarda();
+  tela('fim'); const sim = S.modo === 'sim';
+  $('fTit').textContent = sim ? (ac >= 20 ? 'Passaria na prova' : 'Ainda não passaria') : 'Resultado do treino'; $('fNota').textContent = `${ac}/${n}`;
+  $('fTxt').textContent = sim ? (ac >= 20 ? 'O mínimo é 20 acertos em 30.' : `Faltaram ${20 - ac} para os 20 acertos. Reveja os erros abaixo.`) : ac === n ? 'Acertou tudo.' : 'O que você errou volta primeiro nos próximos treinos.';
+  $('porMod').innerHTML = sim ? [1, 2, 3, 4].map(m => { const l = S.qs.map((q, i) => [q, i]).filter(([q]) => q.m === m), a = l.filter(([q, i]) => S.esc[i] === q.certa).length; return `<div><b>${MODULOS[m]}</b><span>${a} de ${l.length}</span><div class="barra"><i style="width:${a / l.length * 100}%"></i></div></div>`; }).join('') : '';
+  const er = S.qs.map((q, i) => [q, S.esc[i]]).filter(([q, e]) => e !== q.certa), rv = $('rev'); rv.textContent = '';
+  if (er.length) { const h = document.createElement('h2'); h.textContent = 'O que você errou'; rv.append(h); }
+  for (const [q, e] of er) { const a = document.createElement('article'); const add = (t, c, s) => { const x = document.createElement(t); if (c) x.className = c; x.textContent = s; a.append(x); };
+    if (q.id.startsWith('p:')) { const im = new Image(); im.src = placa(q.id.slice(2)).src; im.alt = 'Placa ' + q.id.slice(2); a.append(im); }
+    add('p', '', q.q); add('p', 'r', e == null ? 'Ficou em branco' : 'Você marcou: ' + q.ops[e]); add('p', 'g', 'Certo: ' + q.ops[q.certa]); add('p', '', q.k); add('small', '', q.l); rv.append(a); }
+}
+$('ops').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i; S.esc[S.i] = i; guarda(); if (S.modo === 'sim') { marcar(i); $('prox').disabled = false; $('prox').style.opacity = 1; } else corrigir(true); };
+$('prox').onclick = () => { if (++S.i < S.qs.length) { mostrar(); relogio(); } else { S.i--; acabar(); } };
+$('rever').onclick = () => palco.repetir(S.modo !== 'sim');
+$('sair').onclick = inicio; $('voltar').onclick = inicio;
+$('bCasos').onclick = () => comecar('casos', ordem(idsC()).slice(0, 10));
+$('bPlacas').onclick = () => comecar('placas', ordem(idsP).slice(0, 10));
+$('bErros').onclick = () => comecar('erros', mistura(erros()).slice(0, 15));
+$('mods').onclick = e => { const b = e.target.closest('button'); if (b) comecar('mod', ordem(idsC(+b.dataset.m)).slice(0, 10), { mod: +b.dataset.m }); };
+// Simulado: 30 questões na proporção aproximada dos módulos no banco oficial
+$('bSim').onclick = () => { const g = (l, n) => mistura(l).slice(0, n); comecar('sim', mistura([...g(idsP, 5), ...g(idsC(1), 4), ...g(idsC(2), 4), ...g(idsC(3), 12), ...g(idsC(4), 5)])); };
+$('deNovo').onclick = () => { const m = S.modo; m === 'sim' ? $('bSim').click() : m === 'placas' ? $('bPlacas').click() : m === 'mod' ? comecar('mod', ordem(idsC(S.mod)).slice(0, 10), { mod: S.mod }) : $('bCasos').click(); };
+addEventListener('keydown', e => { if ($('jogo').hidden || e.ctrlKey || e.metaKey) return; const i = 'abcd'.indexOf(e.key.toLowerCase()); if (i >= 0) $('ops').children[i]?.click(); });
+
+$('lvCopia').onclick = async () => { const l = linkP(); try { await navigator.clipboard.writeText(l); recado('Link copiado. Cole no navegador do outro aparelho.'); } catch { const c = $('lvCampo'); c.value = l; c.hidden = false; c.select(); recado('Copie o link abaixo e abra no outro aparelho.'); } };
+addEventListener('hashchange', chegou);
+$('topoConta').onclick = () => { $('lvTxt').parentElement.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); if (!email) $('lvEmail').focus({ preventScroll: true }); };
+$('lvForm').onsubmit = async ev => {
+  ev.preventDefault(); const e = $('lvEmail').value.trim().toLowerCase(), b = $('lvEntrar');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { recado('Confira o e-mail, parece que falta algo.', true); $('lvEmail').focus(); return; }
+  b.disabled = true; b.textContent = 'Entrando'; const d = await enviar(e); b.disabled = false; b.textContent = 'Entrar';
+  if (!d) { recado('Não consegui falar com o servidor. Confira a internet e tente de novo.', true); return; }
+  email = e; sujo = false; try { localStorage.setItem(CE, e); } catch {} inicio(true);
+  recado(d.novo ? 'E-mail novo. O progresso começa a ser guardado a partir de agora.' : `Entrou. ${d.total} ${d.total === 1 ? 'questão guardada' : 'questões guardadas'} neste e-mail.`);
+};
+$('lvSair').onclick = async () => { const d = await sinc(); if (!d) { recado('Sem conexão agora. Para não perder nada, saia quando a internet voltar.', true); return; } const e = email; email = ''; D = { r: {} }; salvar(); try { localStorage.removeItem(CE); } catch {} inicio(true); recado(`Você saiu. O progresso continua guardado em ${e}.`); };
+document.addEventListener('visibilitychange', () => { if (!email) return; if (document.hidden) { if (sujo) sinc(true); } else if (!$('inicio').hidden || sujo) sinc(); });
+addEventListener('online', () => sujo && sinc());
+
+const ligar = d => { if (location.hash.startsWith('#p=')) return chegou(); const s = d?.S?.qs ? d.S : aberto(); if (s) { S = s; if (S.fim) { acabar(); return; } tela('jogo'); palco.medir(); relogio(); mostrar(); } else inicio(); };
+window.claude?.hot?.snapshot(() => ({ S }));
+window.claude?.hot?.ready ? window.claude.hot.ready(ligar) : ligar(window.claude?.hot?.data ?? {});
+if (email) sinc();
+document.fonts?.ready.then(() => { palco.pintar(); capa.pintar(); });
+}
+</script>
+</body>
+</html>
